@@ -112,13 +112,15 @@ public abstract class ABeanPathProcessor<X extends ABeanPathContext, C extends I
         // 3. identify utility properties, then process Checkbox, ComboBox, TextField
         processPropertyElements(result.getProperties(), containerOpenElements, tableElements, tabbedElements);
         // 4. ContainerOpen
-        for (final ContainerOpenBeanPathElement containerOpenElement : containerOpenElements) {
+        for (int elementIndex = 0; elementIndex < containerOpenElements.size(); elementIndex++) {
+            final ContainerOpenBeanPathElement containerOpenElement = containerOpenElements.get(elementIndex);
             processContainerOpenElement(containerOpenElement);
         }
         // 5. Table (with Column and Button)
         processTableElements(tableElements);
         // 6. Tabbed
-        for (final TabbedBeanPathElement tabbedElement : tabbedElements) {
+        for (int elementIndex = 0; elementIndex < tabbedElements.size(); elementIndex++) {
+            final TabbedBeanPathElement tabbedElement = tabbedElements.get(elementIndex);
             new ContainerOpenBeanPathElement(tabbedElement.getSimplePropertyElement(), false).accept(visitors);
             tabbedElement.accept(visitors);
             for (final IBeanPathVisitor visitor : visitors) {
@@ -126,7 +128,8 @@ public abstract class ABeanPathProcessor<X extends ABeanPathContext, C extends I
             }
         }
         // 7. Button
-        for (final SimpleActionBeanPathElement actionElement : nonUtilityActionElements) {
+        for (int elementIndex = 0; elementIndex < nonUtilityActionElements.size(); elementIndex++) {
+            final SimpleActionBeanPathElement actionElement = nonUtilityActionElements.get(elementIndex);
             boolean buttonAlreadyProcessed = false;
             if (actionElement.getAccessor().getType().isInstanceOf(File.class)
                     && actionElement.getAccessor().getPublicActionParameterCount() == 1) {
@@ -239,7 +242,8 @@ public abstract class ABeanPathProcessor<X extends ABeanPathContext, C extends I
         processUtilityPropertyElements(propertyElements, nonUtilityPropertyElements);
 
         //process normal properties and attach selection properties to them if possible
-        for (final SimplePropertyBeanPathElement propertyElement : nonUtilityPropertyElements) {
+        for (int elementIndex = 0; elementIndex < nonUtilityPropertyElements.size(); elementIndex++) {
+            final SimplePropertyBeanPathElement propertyElement = nonUtilityPropertyElements.get(elementIndex);
             if (isBeanPathEndpoint(propertyElement)) {
                 if (propertyElement.getAccessor().getRawType().isBoolean()) {
                     new CheckBoxBeanPathElement(propertyElement).accept(visitors);
@@ -316,7 +320,8 @@ public abstract class ABeanPathProcessor<X extends ABeanPathContext, C extends I
 
         final List<HiddenBeanPathElement> invalidColumns = new ArrayList<HiddenBeanPathElement>();
         final List<TabbedColumnBeanPathElement> rawColumns = new ArrayList<TabbedColumnBeanPathElement>();
-        for (final SimplePropertyBeanPathElement columnElement : nonUtilityPropertyElements) {
+        for (int elementIndex = 0; elementIndex < nonUtilityPropertyElements.size(); elementIndex++) {
+            final SimplePropertyBeanPathElement columnElement = nonUtilityPropertyElements.get(elementIndex);
             if (isBeanPathEndpoint(propertyElement)) {
                 //invalidate endpoint properties
                 invalidColumns.add(new HiddenBeanPathElement(columnElement));
@@ -326,7 +331,8 @@ public abstract class ABeanPathProcessor<X extends ABeanPathContext, C extends I
         }
 
         //invalidate non utility actions
-        for (final SimpleActionBeanPathElement actionElement : nonUtilityActionElements) {
+        for (int elementIndex = 0; elementIndex < nonUtilityActionElements.size(); elementIndex++) {
+            final SimpleActionBeanPathElement actionElement = nonUtilityActionElements.get(elementIndex);
             invalidColumns.add(new HiddenBeanPathElement(actionElement));
         }
 
@@ -348,11 +354,13 @@ public abstract class ABeanPathProcessor<X extends ABeanPathContext, C extends I
             processUtilityPropertyElements(result.getProperties(), nonUtilityPropertyElements);
 
             final List<TableTextColumnBeanPathElement> textColumns = new ArrayList<TableTextColumnBeanPathElement>();
-            for (final SimplePropertyBeanPathElement property : nonUtilityPropertyElements) {
+            for (int elementIndex = 0; elementIndex < nonUtilityPropertyElements.size(); elementIndex++) {
+                final SimplePropertyBeanPathElement property = nonUtilityPropertyElements.get(elementIndex);
                 textColumns.add(new TableTextColumnBeanPathElement(property));
             }
             final List<TableButtonColumnBeanPathElement> buttonColumns = new ArrayList<TableButtonColumnBeanPathElement>();
-            for (final SimpleActionBeanPathElement actionMethod : nonUtilityActionElements) {
+            for (int elementIndex = 0; elementIndex < nonUtilityActionElements.size(); elementIndex++) {
+                final SimpleActionBeanPathElement actionMethod = nonUtilityActionElements.get(elementIndex);
                 buttonColumns.add(new TableButtonColumnBeanPathElement(actionMethod));
             }
             if (textColumns.size() > 0 || buttonColumns.size() > 0) {

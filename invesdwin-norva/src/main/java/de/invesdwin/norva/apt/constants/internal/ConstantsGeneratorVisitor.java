@@ -171,7 +171,8 @@ public class ConstantsGeneratorVisitor extends SimpleBeanPathVisitorSupport {
         sb.append("() {}\n");
         //CHECKSTYLE:ON
         sb.append("\n");
-        for (final IBeanPathElement constant : simpleConstants) {
+        for (int elementIndex = 0; elementIndex < simpleConstants.size(); elementIndex++) {
+            final IBeanPathElement constant = simpleConstants.get(elementIndex);
             final String key = constant.getBeanPath().replace(BeanPathUtil.BEAN_PATH_SEPARATOR, "_");
             final String value = constant.getBeanPath();
             sb.append(generateConstant(constant, key, value, "\t"));
