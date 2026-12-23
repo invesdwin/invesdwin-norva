@@ -158,30 +158,30 @@ public class StaticFacadeGenerator implements Runnable {
     }
 
     private String generateGenericTypeArguments(final ExecutableElement m) {
-        String genericTypeArgument = "";
+        final StringBuilder genericTypeArgument = new StringBuilder();
         final List<? extends TypeParameterElement> genericTypeVariables = m.getTypeParameters();
         if (genericTypeVariables.size() > 0) {
-            genericTypeArgument += "<";
+            genericTypeArgument.append('<');
             for (int i = 0; i < genericTypeVariables.size(); i++) {
                 final TypeParameterElement typeParameterElement = genericTypeVariables.get(i);
-                genericTypeArgument += typeParameterElement;
+                genericTypeArgument.append(typeParameterElement);
                 boolean firstBound = true;
                 for (final TypeMirror bound : typeParameterElement.getBounds()) {
                     if (firstBound) {
-                        genericTypeArgument += " extends ";
+                        genericTypeArgument.append(" extends ");
                         firstBound = false;
                     } else {
-                        genericTypeArgument += " & ";
+                        genericTypeArgument.append(" & ");
                     }
-                    genericTypeArgument += bound;
+                    genericTypeArgument.append(bound);
                 }
                 if (i < genericTypeVariables.size() - 1) {
-                    genericTypeArgument += ", ";
+                    genericTypeArgument.append(", ");
                 }
             }
-            genericTypeArgument += "> ";
+            genericTypeArgument.append("> ");
         }
-        return genericTypeArgument.replace(" extends java.lang.Object", "");
+        return genericTypeArgument.toString().replace(" extends java.lang.Object", "");
     }
 
     private void addMethodSignature(final StringBuilder sb, final TypeElement targetClass, final ExecutableElement m,
